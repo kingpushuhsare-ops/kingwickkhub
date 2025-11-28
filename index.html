@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NON-EXPIRY DATA HUB | Affordable Data at Faster Delivery Rate</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <style>
+        :root {
+            --primary: #4a00e0;
+            --secondary: #8e2de2;
+            --accent: #00c6ff;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --gray: #6c757d;
+            --border-radius: 12px;
+            --box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 0;
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            font-size: 0.9rem;
+        }
+
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .contact-info a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(74, 0, 224, 0.8), rgba(142, 45, 226, 0.8)), url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 20px;
+        }
+
+        .notice {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-top: 20px;
+            font-weight: 500;
+        }
+
+        /* Product Selector */
+        .product-selector {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .selector-tabs {
+            display: flex;
+            border-bottom: 1px solid #e0e0e0;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .tab.active {
+            border-bottom: 3px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Network Tabs */
+        .network-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .network-tab {
+            padding: 8px 16px;
+            background-color: #f1f1f1;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .network-tab.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Data Bundles */
+        .data-bundles {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .bundle-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 20px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid #e0e0e0;
+        }
+
+        .bundle-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+        }
+
+        .bundle-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .network-badge {
+            background-color: var(--primary);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .expiry-badge {
+            background-color: var(--success);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .bundle-size {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .bundle-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .buy-btn {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+        }
+
+        .buy-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(74, 0, 224, 0.3);
+        }
+
+        /* Help Section */
+        .help-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .help-section h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .support-contact {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .support-contact a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .support-contact a:hover {
+            color: var(--primary);
+        }
+
+        .whatsapp-icon {
+            color: #25D366;
+            font-size: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .business-hours {
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .copyright {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #adb5bd;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            width: 90%;
+            max-width: 500px;
+            padding: 0;
+            overflow: hidden;
+            transform: translateY(-20px);
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            transform: scale(1.1);
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .purchase-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .purchase-network {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .purchase-size {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        .purchase-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--success);
+            display: flex;
+            align-items: center;
+        }
+
+        .purchase-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group input {
+            padding: 14px 16px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(74, 0, 224, 0.1);
+            outline: none;
+        }
+
+        .form-note {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+
+        .modal-footer {
+            padding: 20px;
+            background-color: #f8f9fa;
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #e0e0e0;
+            gap: 15px;
+        }
+
+        .cancel-btn {
+            background-color: var(--gray);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            flex: 1;
+        }
+
+        .cancel-btn:hover {
+            background-color: #5a6268;
+        }
+
+        .pay-btn {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .pay-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(74, 0, 224, 0.3);
+        }
+
+        .paystack-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 15px;
+            padding: 12px;
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius);
+            font-size: 0.85rem;
+            color: var(--gray);
+            border: 1px solid #e9ecef;
+        }
+
+        .paystack-logo {
+            color: #00c6ff;
+            font-size: 1.2rem;
+        }
+
+        /* Confirmation Modal Styles */
+        .confirmation-modal {
+            text-align: center;
+        }
+
+        .confirmation-icon {
+            font-size: 4rem;
+            color: var(--success);
+            margin-bottom: 20px;
+        }
+
+        .confirmation-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .confirmation-details {
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .confirmation-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .confirmation-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .confirmation-label {
+            font-weight: 600;
+            color: var(--gray);
+        }
+
+        .confirmation-value {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .confirmation-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .back-btn {
+            background-color: var(--gray);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            flex: 1;
+        }
+
+        .back-btn:hover {
+            background-color: #5a6268;
+        }
+
+        .confirm-pay-btn {
+            background: linear-gradient(to right, var(--success), #20c997);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .confirm-pay-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(40, 167, 69, 0.3);
+        }
+
+        /* Success Modal Styles */
+        .success-modal {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .success-icon {
+            font-size: 5rem;
+            color: var(--success);
+            margin-bottom: 20px;
+        }
+
+        .success-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--success);
+        }
+
+        .success-message {
+            margin-bottom: 25px;
+            color: var(--dark);
+        }
+
+        .success-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .close-success-btn {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            flex: 1;
+        }
+
+        .close-success-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(74, 0, 224, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+
+            .contact-info {
+                align-items: center;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .data-bundles {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+
+            .modal {
+                width: 95%;
+            }
+
+            .modal-footer, .confirmation-actions, .success-actions {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .data-bundles {
+                grid-template-columns: 1fr;
+            }
+
+            .network-tabs {
+                justify-content: center;
+            }
+
+            .purchase-details {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .purchase-price {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-bolt logo-icon"></i>
+                    <h1>NON-EXPIRY DATA HUB</h1>
+                </div>
+                <div class="contact-info">
+                    <p><strong>KINGSLEY</strong></p>
+                    <a href="tel:0539044119">0539044119</a>
+                    <a href="mailto:kingpushuhsare@gmail.com">kingpushuhsare@gmail.com</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Buy Affordable Data at Faster Delivery Rate 🛍️✅💨</h2>
+            <p>Please read instructions before you place order for smooth delivery </p>
+            <div class="notice">
+                <p>Open 7am - Close 9pm‼️</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Selector -->
+    <section class="product-selector">
+        <div class="container">
+            <h3>Available Data Bundles</h3>
+            <p>Choose a network and data bundle to complete your purchase</p>
+            
+            <div class="network-tabs">
+                <div class="network-tab active" data-network="mtn">MTN</div>
+                <div class="network-tab" data-network="airteltigo-bigtime">AirtelTigo-BigTime</div>
+                <div class="network-tab" data-network="telecel">Telecel</div>
+            </div>
+
+            <div class="data-bundles" id="mtn-bundles">
+                <!-- MTN Bundles will be populated by JavaScript -->
+            </div>
+
+            <div class="data-bundles" id="airteltigo-bigtime-bundles" style="display: none;">
+                <!-- AirtelTigo-BigTime Bundles will be populated by JavaScript -->
+            </div>
+
+            <div class="data-bundles" id="telecel-bundles" style="display: none;">
+                <!-- Telecel Bundles will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Help Section -->
+    <section class="help-section">
+        <div class="container">
+            <h3>Need Help?</h3>
+            <p>Contact Kingsley for technical support</p>
+            <div class="support-contact">
+                <a href="tel:0539044119">
+                    <i class="fas fa-phone"></i>
+                    0539044119
+                </a>
+                <a href="https://wa.me/233539044119" target="_blank">
+                    <i class="fab fa-whatsapp whatsapp-icon"></i>
+                    WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <i class="fas fa-bolt logo-icon"></i>
+                    <h1>NON-EXPIRY DATA HUB</h1>
+                </div>
+                <p class="business-hours">Open 7am - Close 9pm</p>
+                <p class="copyright">&copy; 2024 NON-EXPIRY HUB. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Purchase Modal -->
+    <div class="modal-overlay" id="purchase-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">Complete Purchase</div>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="purchase-details">
+                    <div>
+                        <div class="purchase-network" id="modal-network">AirtelTigo-BigTime</div>
+                        <div class="purchase-size" id="modal-size">30GB</div>
+                    </div>
+                    <div class="purchase-price" id="modal-price">₵80.00</div>
+                </div>
+                <form class="purchase-form" id="purchase-form">
+                    <div class="form-group">
+                        <label for="phone-number">Phone Number *</label>
+                        <input type="tel" id="phone-number" placeholder="Enter your phone number" required>
+                        <div class="form-note">Data will be sent to this number</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email (Optional)</label>
+                        <input type="email" id="email" placeholder="Enter your email address">
+                    </div>
+                    <div class="paystack-badge">
+                        <i class="fas fa-lock paystack-logo"></i>
+                        Secure payment powered by Paystack
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="cancel-btn">Cancel</button>
+                <button class="pay-btn" id="pay-btn">
+                    <i class="fas fa-credit-card"></i>
+                    Continue to Payment
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal-overlay" id="confirmation-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">Confirm Your Order</div>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body confirmation-modal">
+                <div class="confirmation-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="confirmation-title">Please Confirm Your Order</div>
+                <div class="confirmation-details">
+                    <div class="confirmation-item">
+                        <span class="confirmation-label">Network:</span>
+                        <span class="confirmation-value" id="confirm-network">AirtelTigo-BigTime</span>
+                    </div>
+                    <div class="confirmation-item">
+                        <span class="confirmation-label">Bundle Size:</span>
+                        <span class="confirmation-value" id="confirm-size">30GB</span>
+                    </div>
+                    <div class="confirmation-item">
+                        <span class="confirmation-label">Price:</span>
+                        <span class="confirmation-value" id="confirm-price">₵80.00</span>
+                    </div>
+                    <div class="confirmation-item">
+                        <span class="confirmation-label">Phone Number:</span>
+                        <span class="confirmation-value" id="confirm-phone">0546199410</span>
+                    </div>
+                    <div class="confirmation-item">
+                        <span class="confirmation-label">Email:</span>
+                        <span class="confirmation-value" id="confirm-email">customer@example.com</span>
+                    </div>
+                </div>
+                <div class="paystack-badge">
+                    <i class="fas fa-lock paystack-logo"></i>
+                    Secure payment powered by Paystack
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="back-btn" id="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Edit
+                </button>
+                <button class="confirm-pay-btn" id="confirm-pay-btn">
+                    <i class="fas fa-lock"></i>
+                    Confirm & Pay Now
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="success-modal">
+        <div class="modal">
+            <div class="modal-body success-modal">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="success-title">Payment Successful!</div>
+                <div class="success-message">
+                    Your data bundle purchase was completed successfully. Your data will be delivered to your phone shortly.
+                </div>
+                <div class="success-actions">
+                    <button class="close-success-btn" id="close-success-btn">
+                        <i class="fas fa-check"></i>
+                        OK, Thank You
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data bundles for different networks
+        const bundles = {
+            mtn: [
+                { size: '1GB', price: '₵5.50', expiry: 'Non Expiry' },
+                { size: '2GB', price: '₵10.50', expiry: 'Non Expiry' },
+                { size: '3GB', price: '₵14.50', expiry: 'Non Expiry' },
+                { size: '4GB', price: '₵19.50', expiry: 'Non Expiry' },
+                { size: '5GB', price: '₵25.00', expiry: 'Non Expiry' },
+                { size: '6GB', price: '₵29.80', expiry: 'Non Expiry' },
+                { size: '8GB', price: '₵37.50', expiry: 'Non Expiry' },
+                { size: '10GB', price: '₵47.60', expiry: 'Non Expiry' },
+                { size: '15GB', price: '₵68.60', expiry: 'Non Expiry' },
+                { size: '20GB', price: '₵88.00', expiry: 'Non Expiry' },
+                { size: '25GB', price: '₵113.00', expiry: 'Non Expiry' },
+                { size: '30GB', price: '₵131.00', expiry: 'Non Expiry' },
+                { size: '40GB', price: '₵168.00', expiry: 'Non Expiry' },
+                { size: '50GB', price: '₵200.00', expiry: 'Non Expiry' }
+            ],
+            airteltigoBigtime: [
+                { size: '1GB', price: '₵5.50', expiry: 'Non Expiry' },
+                { size: '2GB', price: '₵8.10', expiry: 'Non Expiry' },
+                { size: '3GB', price: '₵12.00', expiry: 'Non Expiry' },
+                { size: '4GB', price: '₵19.50', expiry: 'Non Expiry' },
+                { size: '5GB', price: '₵20.10', expiry: 'Non Expiry' },
+                { size: '6GB', price: '₵24.00', expiry: 'Non Expiry' },
+                { size: '7GB', price: '₵28.10', expiry: 'Non Expiry' },
+                { size: '8GB', price: '₵33.00', expiry: 'Non Expiry' },
+                { size: '9GB', price: '₵37.60', expiry: 'Non Expiry' },
+                { size: '10GB', price: '₵40.10', expiry: 'Non Expiry' },
+                { size: '12GB', price: '₵48.00', expiry: 'Non Expiry' },
+                { size: '15GB', price: '₵60.00', expiry: 'Non Expiry' },
+                { size: '20GB', price: '₵80.10', expiry: 'Non Expiry' },
+            ],
+            telecel: [
+                { size: '5GB', price: '₵24.00', expiry: 'Non Expiry' },
+                { size: '10GB', price: '₵42.00', expiry: 'Non Expiry' },
+                { size: '15GB', price: '₵62.00', expiry: 'Non Expiry' },
+                { size: '20GB', price: '₵82.50', expiry: 'Non Expiry' },
+                { size: '25GB', price: '₵102.00', expiry: 'Non Expiry' },
+                { size: '30GB', price: '₵120.00', expiry: 'Non Expiry' },
+                { size: '40GB', price: '₵160.00', expiry: 'Non Expiry' },
+                { size: '50GB', price: '₵200.00', expiry: 'Non Expiry' },
+                { size: '100GB', price: '₵380.00', expiry: 'Non Expiry' },
+            ]
+        };
+
+        // Function to generate bundle cards
+        function generateBundleCards(network, containerId) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            
+            bundles[network].forEach(bundle => {
+                const card = document.createElement('div');
+                card.className = 'bundle-card';
+                card.innerHTML = `
+                    <div class="bundle-header">
+                        <span class="network-badge">${network === 'mtn' ? 'MTN' : 
+                            network === 'airteltigoBigtime' ? 'AirtelTigo-BigTime' : 'Telecel'}</span>
+                        <span class="expiry-badge">${bundle.expiry}</span>
+                    </div>
+                    <div class="bundle-size">${bundle.size}</div>
+                    <div class="bundle-price">${bundle.price}</div>
+                    <button class="buy-btn" data-network="${network === 'mtn' ? 'MTN' : 
+                            network === 'airteltigoBigtime' ? 'AirtelTigo-BigTime' : 'Telecel'}" 
+                            data-size="${bundle.size}" data-price="${bundle.price}">Buy Bundle</button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Initialize bundles on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Generate initial bundles
+            generateBundleCards('mtn', 'mtn-bundles');
+            generateBundleCards('airteltigoBigtime', 'airteltigo-bigtime-bundles');
+            generateBundleCards('telecel', 'telecel-bundles');
+
+            // Network tab switching
+            const networkTabs = document.querySelectorAll('.network-tab');
+            networkTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Remove active class from all network tabs
+                    networkTabs.forEach(t => t.classList.remove('active'));
+                    
+                    // Add active class to clicked network tab
+                    this.classList.add('active');
+                    
+                    // Hide all network bundles
+                    document.querySelectorAll('.data-bundles').forEach(bundle => {
+                        bundle.style.display = 'none';
+                    });
+                    
+                    // Show the corresponding network bundles
+                    const network = this.getAttribute('data-network');
+                    document.getElementById(network + '-bundles').style.display = 'grid';
+                });
+            });
+
+            // Modal functionality
+            const purchaseModal = document.getElementById('purchase-modal');
+            const confirmationModal = document.getElementById('confirmation-modal');
+            const successModal = document.getElementById('success-modal');
+            const closeModalBtns = document.querySelectorAll('.close-modal');
+            const cancelBtn = document.querySelector('.cancel-btn');
+            const payBtn = document.getElementById('pay-btn');
+            const backBtn = document.getElementById('back-btn');
+            const confirmPayBtn = document.getElementById('confirm-pay-btn');
+            const closeSuccessBtn = document.getElementById('close-success-btn');
+            const purchaseForm = document.getElementById('purchase-form');
+
+            // Store current order details
+            let currentOrder = {
+                network: '',
+                size: '',
+                price: '',
+                phone: '',
+                email: ''
+            };
+
+            // Open purchase modal when buy button is clicked
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('buy-btn')) {
+                    currentOrder.network = e.target.getAttribute('data-network');
+                    currentOrder.size = e.target.getAttribute('data-size');
+                    currentOrder.price = e.target.getAttribute('data-price');
+                    
+                    // Set modal content
+                    document.getElementById('modal-network').textContent = currentOrder.network;
+                    document.getElementById('modal-size').textContent = currentOrder.size;
+                    document.getElementById('modal-price').textContent = currentOrder.price;
+                    
+                    // Show modal
+                    purchaseModal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }
+            });
+
+            // Close modal function
+            function closeAllModals() {
+                purchaseModal.classList.remove('active');
+                confirmationModal.classList.remove('active');
+                successModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+                purchaseForm.reset();
+            }
+
+            // Close modals when close button is clicked
+            closeModalBtns.forEach(btn => {
+                btn.addEventListener('click', closeAllModals);
+            });
+
+            // Close modals when cancel button is clicked
+            cancelBtn.addEventListener('click', closeAllModals);
+
+            // Close success modal
+            closeSuccessBtn.addEventListener('click', closeAllModals);
+
+            // Continue to confirmation
+            payBtn.addEventListener('click', function() {
+                // Validate form
+                const phoneNumber = document.getElementById('phone-number').value;
+                const email = document.getElementById('email').value;
+                
+                if (!phoneNumber) {
+                    alert('Please enter your phone number');
+                    return;
+                }
+                
+                // Store order details
+                currentOrder.phone = phoneNumber;
+                currentOrder.email = email || 'Not provided';
+                
+                // Set confirmation modal content
+                document.getElementById('confirm-network').textContent = currentOrder.network;
+                document.getElementById('confirm-size').textContent = currentOrder.size;
+                document.getElementById('confirm-price').textContent = currentOrder.price;
+                document.getElementById('confirm-phone').textContent = currentOrder.phone;
+                document.getElementById('confirm-email').textContent = currentOrder.email;
+                
+                // Switch to confirmation modal
+                purchaseModal.classList.remove('active');
+                confirmationModal.classList.add('active');
+            });
+
+            // Back to purchase modal
+            backBtn.addEventListener('click', function() {
+                confirmationModal.classList.remove('active');
+                purchaseModal.classList.add('active');
+            });
+
+            // Pay with Paystack
+            confirmPayBtn.addEventListener('click', function() {
+                // Convert price to amount in pesewas (multiply by 100)
+                const amount = parseFloat(currentOrder.price.replace('₵', '')) * 100;
+                
+                // Initialize Paystack
+                const handler = PaystackPop.setup({
+                    key: 'pk_live_dc7690c73e057b4bd117dd9e6e97bf0828cb77e9',
+                    email: currentOrder.email !== 'Not provided' ? currentOrder.email : 'customer@example.com',
+                    amount: amount,
+                    currency: 'GHS',
+                    ref: 'NEH' + Math.floor((Math.random() * 1000000000) + 1),
+                    metadata: {
+                        custom_fields: [
+                            {
+                                display_name: "Phone Number",
+                                variable_name: "phone_number",
+                                value: currentOrder.phone
+                            },
+                            {
+                                display_name: "Network",
+                                variable_name: "network",
+                                value: currentOrder.network
+                            },
+                            {
+                                display_name: "Bundle Size",
+                                variable_name: "bundle_size",
+                                value: currentOrder.size
+                            }
+                        ]
+                    },
+                    callback: function(response) {
+                        // Payment successful
+                        confirmationModal.classList.remove('active');
+                        successModal.classList.add('active');
+                        // Here you would typically send the transaction details to your server
+                        console.log(response);
+                    },
+                    onClose: function() {
+                        // User closed the payment window
+                        alert('Payment window closed. If you have any issues, please contact support.');
+                    }
+                });
+                
+                handler.openIframe();
+            });
+        });
+    </script>
+</body>
+</html>
